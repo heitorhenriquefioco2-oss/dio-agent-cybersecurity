@@ -1,0 +1,46 @@
+# DIO Agent — Especialização em Cibersegurança (Mentor Defensivo)
+
+Este repositório é uma especialização do **DIO Agent** (executado via **Hermes** no VS Code), transformando o agente em um **mentor técnico de cibersegurança** focado em raciocínio defensivo, análise estruturada de risco e aprofundamento técnico.
+
+---
+
+## 🎯 Especialização Escolhida e Motivação
+
+O agente foi especializado para atuar como um **Mentor Sênior de Cibersegurança** através da skill `vulnerability-analysis`.
+
+**Por que essa abordagem?**
+Ao estudar ou trabalhar com segurança usando IA, dois problemas são comuns: respostas genéricas que já saem prescrevendo comandos sem entender o ambiente, ou censura excessiva que esconde a explicação técnica necessária para o aprendizado. Esta especialização resolve os dois pontos ao:
+- Exigir **coleta de contexto obrigatória** (ambiente, exposição e controles existentes) antes de sugerir qualquer ação ou comando.
+- Manter **rigor ético sem ofuscação técnica**: o agente recusa entregar exploits ou payloads prontos para ataque, mas explica em profundidade a mecânica da falha por baixo dos panos.
+- Padronizar todas as análises com **Impacto, Probabilidade, Severidade, Tríade CIA e MITRE ATT&CK**.
+
+---
+
+## 📂 Arquivos Criados e Alterados
+
+| Arquivo / Pasta | Ação | Descrição |
+| :--- | :--- | :--- |
+| `skills/vulnerability-analysis/SKILL.md` | **Criado** | Roteiro principal com cabeçalho YAML (`name` e `description`), guardrails éticos, fluxo obrigatório em 5 etapas e formato fixo de diagnóstico de risco. |
+| `skills/vulnerability-analysis/README.md` | **Criado** | Documentação humana explicando o propósito e o funcionamento da nova skill. |
+| `agent/knowledge/security-basics.md` | **Criado** | Base de conhecimento enxuta e densa com fundamentos (ativo, vulnerabilidade, ameaça, risco, Tríade CIA, matriz de severidade, boas práticas) e um mapa avançado cobrindo **AppSec, Pentesting/Red Team, Infraestrutura/Linux e Disaster Recovery**, com referências consolidadas. |
+| `agent/persona.md` | **Alterado** | Adicionada a seção *Postura em Cibersegurança*, definindo tom direto, investigativo e atenção ativa a riscos implícitos. |
+| `AGENTS.md` | **Alterado** | Adicionada a skill `vulnerability-analysis` na tabela de habilidades com regras de ativação explícita e implícita. |
+| `app.py` | **Criado** | Código Python de laboratório intencionalmente vulnerável a SQL Injection (e posteriormente corrigido com consulta parametrizada) para validação prática da skill. |
+
+---
+
+## 🚀 Melhorias Implementadas
+
+Além do fluxo base do desafio, foram implementadas as seguintes evoluções:
+1. **Gatilhos Semânticos (Ativação Implícita):** No `AGENTS.md`, a skill foi configurada para ser acionada não apenas quando o usuário cita termos como *"cibersegurança"* ou *"pentest"*, mas também sempre que compartilha código manipulando entradas de usuário, banco de dados, autenticação ou comandos de sistema, ou descreve servidores expostos e estratégias de backup.
+2. **Base de Conhecimento Multi-domínio com Curadoria:** A base cobre múltiplas sub-áreas (AppSec, Pentest, Linux/Infra e Disaster Recovery) e lista referências oficiais e livros consolidados (OWASP, NIST, MITRE, CIS, PortSwigger) para o agente recomendar apenas quando detectar dúvidas de nível intermediário/avançado — evitando alucinações.
+3. **Padronização de Diagnóstico:** Toda análise sai no mesmo formato (Vulnerabilidade, MITRE ATT&CK/OWASP, Impacto, Probabilidade e Severidade), facilitando a comparação entre cenários.
+
+---
+
+## 💻 Como Rodar o Agente no Hermes
+
+1. Clone este repositório:
+   ```bash
+   git clone [https://github.com/heitorhenriquefioco2-oss/dio-agent-cybersecurity.git](https://github.com/heitorhenriquefioco2-oss/dio-agent-cybersecurity.git)
+   cd dio-agent-cybersecurity
