@@ -71,7 +71,6 @@ Segue abaixo, imagens do nosso agente em ação!
 
 <details>
 <summary><b>Clique para ver a Resposta do Agente</b></summary>
-```text
 Contexto: código do próprio projeto, laboratório local. Validei com uma fixture descartável usando o schema original (usuarios: id, username, password). Nada foi testado fora desse ambiente.
 
 DIAGNÓSTICO
@@ -143,9 +142,10 @@ PARA APROFUNDAR
 - MITRE ATT&CK: T1190, T1078, T1110.
 - PortSwigger Web Security Academy — laboratórios de SQL Injection (ambiente controlado).
 - The Web Application Hacker's Handbook (Stuttard & Pinto).
+</details>
 
 <details>
-<summary><b>Clique para ver a Soelução do Agente</b></summary>
+<summary><b>Clique para ver a Solução do Agente</b></summary>
 ```text
 
 """Login com consulta parametrizada e senha armazenada como hash PBKDF2-HMAC-SHA256.
@@ -222,3 +222,5 @@ if __name__ == "__main__":
     usuario = input("Usuário: ")
     senha = input("Senha: ")
     print(fazer_login(usuario, senha))
+    
+</details>
