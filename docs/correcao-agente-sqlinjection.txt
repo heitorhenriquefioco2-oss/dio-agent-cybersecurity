@@ -1,0 +1,75 @@
+
+"""Login com consulta parametrizada e senha armazenada como hash PBKDF2-HMAC-SHA256.
+
+Contrato de dados: a coluna `password` de `usuarios` deve conter o hash gerado
+por `hash_password()` (formato pbkdf2_sha256$iteracoes$salt$hash). Senhas em
+texto puro deixam de autenticar — migrar os registros antes de publicar.
+"""
+
+import contextlib
+import hashlib
+import hmac
+import os
+import sqlite3
+
+DB_PATH = "banco_de_dados.db"
+ALGORITHM = "pbkdf2_sha256"
+ITERATIONS = 600_000
+SALT_BYTES = 16
+
+
+def hash_password(senha: str, salt: bytes | None = None) -> str:
+    """Gera o hash com salt aleatório por senha."""
+    if salt is None:
+        salt = os.urandom(SALT_BYTES)
+    digest = hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), salt, ITERATIONS)
+    return f"{ALGORITHM}${ITERATIONS}${salt.hex()}${digest.hex()}"
+
+
+def verify_password(senha: str, armazenada: str) -> bool:
+    """Compara em tempo constante a senha recebida com o hash armazenado."""
+    try:
+        algorithm, iterations, salt_hex, digest_hex = armazenada.split("$")
+        if algorithm != ALGORITHM:
+            return False
+        salt = bytes.fromhex(salt_hex)
+        expected = bytes.fromhex(digest_hex)
+        iterations = int(iterations)
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+    candidate = hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), salt, iterations)
+    return hmac.compare_digest(candidate, expected)
+
+
+def fazer_login(usuario: str, senha: str) -> str:
+    if not usuario or not senha:
+        return "Acesso Negado."
+
+    try:
+        # contextlib.closing garante o close() mesmo se a consulta falhar.
+        with contextlib.closing(sqlite3.connect(DB_PATH)) as conexao:
+            cursor = conexao.cursor()
+            # Parâmetros (?): o driver envia o valor separado da instrução SQL,
+            # então nenhum caractere da entrada pode alterar a estrutura da query.
+            cursor.execute(
+                "SELECT password FROM usuarios WHERE username = ?",
+                (usuario,),
+            )
+            linha = cursor.fetchone()
+    except sqlite3.Error:
+        # Mensagem genérica: não revela detalhes internos nem se o usuário existe.
+        return "Acesso Negado."
+
+    if linha is None:
+        return "Acesso Negado."
+
+    if verify_password(senha, linha[0]):
+        return "Acesso Permitido!"
+    return "Acesso Negado."
+
+
+if __name__ == "__main__":
+    usuario = input("Usuário: ")
+    senha = input("Senha: ")
+    print(fazer_login(usuario, senha))
